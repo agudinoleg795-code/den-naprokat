@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ДЕНЬ НАПРОКАТ — официальный сайт рок-группы (Воронеж)</title>
-  <meta name="description" content="Официальный сайт воронежской рок-группы «День Напрокат» (Олег Ягудин, Людмила Котляренко). Новый сингл «Вот и всё», треки на Яндекс Музыке и ВК, зин-газета, фото с концертов.">
-  <meta name="keywords" content="День Напрокат, Вот и всё, рок-группа День Напрокат, День Напрокат Воронеж, Олег Ягудин, Людмила Котляренко">
+  <meta name="description" content="Официальный сайт воронежской рок-группы «День Напрокат» (Олег Ягудин, Людмила Котляренко). История, музыка, зин-газета и живые концерты.">
+  <meta name="keywords" content="День Напрокат, Вот и все, рок-группа День Напрокат, День Напрокат Воронеж, Олег Ягудин, Людмила Котляренко, русский рок">
   <meta property="og:title" content="ДЕНЬ НАПРОКАТ — рок-группа из Воронежа">
-  <meta property="og:description" content="Новый сингл «Вот и всё», дискография, самиздат-зин и живые концерты.">
+  <meta property="og:description" content="Честный андеграунд, живой драйв, треки «Вот и всё», «А давай» и самиздат-зин.">
   <meta property="og:image" content="hero.jpg">
   <link rel="icon" type="image/png" href="logo.png">
 
@@ -16,11 +16,11 @@
     "@context": "https://schema.org",
     "@type": "MusicGroup",
     "name": "День Напрокат",
-    "genre": "Rock",
+    "genre": ["Rock", "Russian Rock", "Melodic Rock"],
     "foundingLocation": "Воронеж, Россия",
     "member": [
-      { "@type": "Person", "name": "Олег Ягудин" },
-      { "@type": "Person", "name": "Людмила Котляренко" }
+      { "@type": "Person", "name": "Олег Ягудин", "sameAs": "https://vk.ru" },
+      { "@type": "Person", "name": "Людмила Котляренко", "sameAs": "https://vk.ru" }
     ],
     "sameAs": [
       "https://vk.ru",
@@ -30,262 +30,672 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #131317;
-      --surface-2: #1b1b22;
-      --red: #e01e2b;
-      --red-dark: #9e111b;
-      --text: #f4f4f6;
-      --muted: #9a9aa6;
-      --border: #292933;
+      --bg: #0c0c0d;
+      --paper: #161618;
+      --paper-light: #1f1f23;
+      --red: #e52421;
+      --red-dark: #a61412;
+      --yellow: #f4b41a;
+      --text: #f0ece1;
+      --muted: #a39e93;
+      --border: #2e2d2b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; line-height: 1.6; overflow-x: hidden; }
-    h1, h2, h3, .oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.8px; overflow-wrap: break-word; word-wrap: break-word; }
 
-    /* Навигация */
-    header { position: fixed; top: 0; width: 100%; background: rgba(9,9,11,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; padding: 10px 16px; }
-    .nav { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 1.2rem; font-weight: 700; }
-    .brand img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--red); object-fit: cover; }
-    .menu { display: flex; gap: 20px; }
-    .menu a { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; transition: 0.2s; }
-    .menu a:hover { color: var(--red); }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(229, 36, 33, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(244, 180, 26, 0.06) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-    /* Первый экран */
-    .hero { min-height: 94vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 100px 16px 50px; background: linear-gradient(to bottom, rgba(9,9,11,0.45) 0%, rgba(9,9,11,0.85) 65%, var(--bg) 100%), url('live1.jpg') center/cover no-repeat; }
-    .hero-inner { max-width: 780px; }
-    .hero-logo { width: 115px; height: 115px; border-radius: 50%; border: 3px solid var(--red); box-shadow: 0 0 30px rgba(224,30,43,0.45); margin-bottom: 18px; object-fit: cover; }
-    .pill { display: inline-block; background: rgba(224,30,43,0.2); border: 1px solid var(--red); color: #ff5c67; padding: 5px 14px; border-radius: 4px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
-    .hero h1 { font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: 1; margin-bottom: 14px; text-shadow: 0 6px 24px rgba(0,0,0,0.9); }
-    .hero p { color: #dcdce4; font-size: 1.02rem; max-width: 600px; margin: 0 auto 28px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 6px; font-weight: 700; text-transform: uppercase; font-size: 0.84rem; text-decoration: none; transition: 0.2s; letter-spacing: 0.5px; }
-    .btn-red { background: var(--red); color: #fff; border: 2px solid var(--red); box-shadow: 0 4px 18px rgba(224,30,43,0.35); }
-    .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
-    .btn-ghost { background: rgba(19,19,23,0.88); color: var(--text); border: 2px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--red); transform: translateY(-2px); }
+    h1, h2, h3, h4, .oswald {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-    /* Секции и сетка */
-    section { padding: 64px 16px; max-width: 1120px; margin: 0 auto; }
-    .sec-head { margin-bottom: 30px; }
-    .sec-head h2 { font-size: clamp(1.8rem, 5.5vw, 2.5rem); border-left: 5px solid var(--red); padding-left: 14px; line-height: 1.1; margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 12, 13, 0.94);
+      border-bottom: 2px solid var(--red);
+      backdrop-filter: blur(8px);
+    }
 
-    /* Баннер нового релиза */
-    .featured-release { background: linear-gradient(135deg, #1b1114 0%, #131317 65%); border: 1px solid var(--red); border-radius: 14px; padding: 28px 22px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; position: relative; overflow: hidden; }
-    .featured-release::after { content: "NEW"; position: absolute; right: -14px; top: 14px; background: var(--red); color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.85rem; padding: 3px 24px; transform: rotate(35deg); font-weight: 700; }
-    .fr-info { max-width: 640px; }
-    .fr-tag { color: #ff5c67; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; display: block; }
-    .fr-info h3 { font-size: clamp(1.7rem, 5vw, 2.3rem); margin-bottom: 8px; }
-    .fr-info p { color: #d6d6de; font-size: 0.95rem; }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    /* Список остальных треков */
-    .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
-    .track-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: 0.2s; }
-    .track-item:hover { border-color: var(--red); background: var(--surface-2); }
-    .track-item h4 { font-family: 'Oswald', sans-serif; font-size: 1.25rem; text-transform: uppercase; margin-bottom: 4px; }
-    .track-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
-    .play-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; flex-shrink: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
 
-    /* О группе */
-    .about-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 30px; align-items: center; }
-    .band-photo { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,0.65); }
-    .band-photo img { width: 100%; display: block; }
-    .band-story p { color: #d8d8e0; margin-bottom: 14px; font-size: 0.96rem; }
-    .crew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-    .crew-card { background: var(--surface); border-left: 4px solid var(--red); padding: 14px; border-radius: 6px; }
-    .crew-card h4 { font-family: 'Oswald', sans-serif; font-size: 1.15rem; text-transform: uppercase; margin-bottom: 2px; }
-    .crew-card span { font-size: 0.82rem; color: var(--muted); }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--red);
+      object-fit: cover;
+    }
 
-    /* Зин и Афиша */
-    .zine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .zine-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px 20px; display: flex; flex-direction: column; justify-content: space-between; }
-    .zine-card.paper { background: linear-gradient(145deg, #16161b, #231014); border: 1px dashed var(--red); }
-    .zine-card h3 { font-size: 1.55rem; margin-bottom: 10px; }
-    .zine-card p { color: #d2d2dc; font-size: 0.93rem; margin-bottom: 20px; }
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-    /* Галерея и контакты */
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; }
+    .menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+
+    .menu a:hover { color: var(--yellow); }
+
+    .nav-vk {
+      background: var(--red);
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 3px;
+      transform: rotate(-1deg);
+      box-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    .nav-vk:hover {
+      background: var(--red-dark);
+      transform: rotate(0deg);
+    }
+
+    .hero {
+      padding: 56px 16px 64px;
+      text-align: center;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .hero-inner { max-width: 840px; margin: 0 auto; }
+
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+      box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--yellow), 0 12px 30px rgba(0,0,0,0.8);
+      margin-bottom: 18px;
+      object-fit: cover;
+    }
+
+    .stamp {
+      display: inline-block;
+      background: var(--yellow);
+      color: #111;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      transform: rotate(-2deg);
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 0 var(--red);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      line-height: 0.98;
+      margin-bottom: 16px;
+      color: var(--text);
+      text-shadow: 4px 4px 0 var(--red-dark);
+    }
+
+    .hero-quote {
+      font-size: 1.05rem;
+      color: #dedad0;
+      max-width: 660px;
+      margin: 0 auto 28px;
+      background: rgba(255,255,255,0.03);
+      border-left: 4px solid var(--yellow);
+      padding: 12px 18px;
+      text-align: left;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: 0.2s;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border: 2px solid var(--red);
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--yellow);
+    }
+
+    .btn-poster {
+      background: var(--paper-light);
+      color: var(--text);
+      border: 2px solid var(--yellow);
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .btn-poster:hover {
+      background: var(--yellow);
+      color: #111;
+      transform: translate(-2px, -2px);
+    }
+    section {
+      padding: 60px 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      margin-bottom: 32px;
+      border-left: 6px solid var(--red);
+      padding-left: 16px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .poster-photo {
+      position: relative;
+      background: var(--paper);
+      padding: 12px 12px 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.7);
+      transform: rotate(-1.5deg);
+    }
+
+    .poster-photo::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 110px;
+      height: 24px;
+      background: rgba(244, 180, 26, 0.75);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .poster-photo img {
+      width: 100%;
+      display: block;
+      filter: contrast(1.06);
+    }
+
+    .poster-caption {
+      margin-top: 12px;
+      font-family: 'Oswald', sans-serif;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .story-box p {
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      color: #e4e0d5;
+    }
+
+    .story-highlight {
+      background: var(--paper);
+      border: 1px dashed var(--yellow);
+      padding: 16px 18px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .crew-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .crew-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .crew-card h3 { font-size: 1.35rem; color: var(--text); margin-bottom: 4px; }
+
+    .crew-role {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--yellow);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .crew-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    .vk-member-btn {
+      display: inline-block;
+      text-align: center;
+      background: transparent;
+      border: 1.5px solid var(--red);
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.8px;
+      padding: 8px 14px;
+      border-radius: 3px;
+      transition: 0.2s;
+    }
+
+    .vk-member-btn:hover { background: var(--red); color: #fff; }
+
+    .featured-release {
+      background: linear-gradient(135deg, #241010 0%, #151517 70%);
+      border: 2px solid var(--red);
+      padding: 26px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 6px 6px 0 #000;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--yellow);
+      color: #111;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 12px;
+      transform: rotate(2deg);
+    }
+
+    .featured-release h3 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 8px; }
+    .featured-release p { color: #dcd7cb; max-width: 760px; margin-bottom: 18px; font-size: 0.96rem; }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .track-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.2s;
+    }
+
+    .track-item:hover { border-color: var(--red); background: var(--paper-light); }
+    .track-item h4 { font-size: 1.25rem; color: var(--text); margin-bottom: 6px; }
+    .track-item p { font-size: 0.88rem; color: var(--muted); }
+
+    .track-link {
+      align-self: flex-start;
+      color: var(--yellow);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--yellow);
+    }
+
+    .track-link:hover { color: var(--red); border-color: var(--red); }
+
+    .zine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .zine-card {
+      background: var(--paper);
+      border: 2px dashed var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .zine-card.accent {
+      border-color: var(--red);
+      background: linear-gradient(160deg, #1e1313 0%, #141416 100%);
+    }
+
+    .zine-tag {
+      display: inline-block;
+      color: var(--yellow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .zine-card h3 { font-size: 1.65rem; margin-bottom: 8px; }
+    .zine-card p { color: #d6d1c5; font-size: 0.92rem; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .shot {
+      background: #1b1b1e;
+      padding: 10px 10px 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.65);
+      transition: 0.25s;
+    }
+
+    .shot:nth-child(odd) { transform: rotate(-1.2deg); }
+    .shot:nth-child(even) { transform: rotate(1.2deg); }
+    .shot:hover { transform: rotate(0deg) scale(1.02); border-color: var(--yellow); }
+
+    .shot-img-wrap { aspect-ratio: 4/3; overflow: hidden; background: #000; }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cta-banner { background: linear-gradient(135deg, #141418, #281014); border: 1px solid var(--red); border-radius: 14px; padding: 36px 18px; text-align: center; }
-    .cta-banner h2 { font-size: clamp(1.45rem, 5.2vw, 2.2rem); margin-bottom: 12px; line-height: 1.15; }
-    .cta-banner p { max-width: 540px; margin: 0 auto 24px; color: #d6d6de; font-size: 0.94rem; }
-    footer { border-top: 1px solid var(--border); padding: 24px 16px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+    .shot-cap { margin-top: 10px; font-size: 0.85rem; color: var(--muted); font-weight: 600; text-align: center; }
 
-    @media (max-width: 768px) {
-      .menu { display: none; }
-      .about-wrap, .zine-grid, .crew-grid { grid-template-columns: 1fr; }
+    footer {
+      border-top: 2px solid var(--red);
+      background: #080809;
+      padding: 40px 16px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .footer-inner { max-width: 800px; margin: 0 auto; }
+    .footer-title { font-size: 1.8rem; margin-bottom: 8px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0; }
+    .copy { color: var(--muted); font-size: 0.82rem; }
+
+    @media (max-width: 780px) {
+      .about-grid, .crew-grid, .zine-grid { grid-template-columns: 1fr; }
+      .poster-photo { transform: none; }
+      .shot:nth-child(odd), .shot:nth-child(even) { transform: none; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <a href="#" class="brand">
-      <img src="logo.png" alt="Логотип День Напрокат">
-      <span class="oswald">ДЕНЬ НАПРОКАТ</span>
-    </a>
-    <div class="menu">
-      <a href="#releases">Релизы</a>
-      <a href="#about">О группе</a>
-      <a href="#zine">Афиша и Зин</a>
-      <a href="#photos">Фото</a>
-      <a href="#contacts">Контакты</a>
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Логотип День Напрокат">
+        <span class="oswald">ДЕНЬ НАПРОКАТ</span>
+      </a>
+      <nav class="menu">
+        <a href="#about">История</a>
+        <a href="#releases">Музыка</a>
+        <a href="#zine">Афиша и Зин</a>
+        <a href="#photos">Фото 2025</a>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="nav-vk">Группа ВК</a>
+      </nav>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="hero">
-  <div class="hero-inner">
-    <img src="logo.png" alt="Эмблема День Напрокат" class="hero-logo">
-    <div class="pill">Рок-группа • Воронеж</div>
-    <h1>ДЕНЬ НАПРОКАТ</h1>
-    <p>Честный андеграундный драйв, живые эмоции и энергия клубной сцены. Официальный портал воронежской рок-группы: свежий сингл «Вот и всё», дискография и самиздат-зин.</p>
-    <div class="btn-row">
-      <a href="https://yandex.ru" target="_blank" rel="noopener" class="btn btn-red">▶ Слушать на Яндекс Музыке</a>
-      <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-ghost">Группа ВКонтакте</a>
-    </div>
-  </div>
-</div>
-
-<section id="releases">
-  <div class="sec-head">
-    <h2>Релизы и треки</h2>
-    <p>Свежий сингл и официальная дискография на цифровых площадках</p>
-  </div>
-
-  <div class="featured-release">
-    <div class="fr-info">
-      <span class="fr-tag">Премьера сингла • 2026</span>
-      <h3>Вот и всё</h3>
-      <p>Новый релиз группы «День Напрокат» — откровенная, мощная и эмоциональная композиция, ставящая живую точку в старой истории и открывающая новую главу.</p>
-    </div>
-    <a href="https://yandex.ru" target="_blank" rel="noopener" class="btn btn-red">▶ Слушать трек</a>
-  </div>
-
-  <div class="tracks-grid">
-    <div class="track-item">
-      <div>
-        <h4>Целый год</h4>
-        <p>Сингл • 2026 — драйвовый трек о времени, движении и выборе пути.</p>
+  <div class="hero">
+    <div class="hero-inner">
+      <img src="logo.png" alt="Эмблема День Напрокат" class="hero-logo">
+      <div><span class="stamp">Воронеж • Русский рок • Андеграунд</span></div>
+      <h1>ДЕНЬ НАПРОКАТ</h1>
+      <div class="hero-quote">
+        «Никто не знает, что будет завтра. У каждого из нас есть только сегодняшний день — и мы берём его напрокат, чтобы прожить по-настоящему».
       </div>
-      <a href="https://yandex.ru" target="_blank" rel="noopener" class="play-btn" title="Слушать">▶</a>
-    </div>
-
-    <div class="track-item">
-      <div>
-        <h4>Ловлю момент</h4>
-        <p>Сингл • 2026 — энергия настоящего момента и живой сценический нерв.</p>
+      <div class="btn-row">
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-red">Официальная группа ВК</a>
+        <a href="#releases" class="btn btn-poster">Слушать и читать о треках</a>
       </div>
-      <a href="https://yandex.ru" target="_blank" rel="noopener" class="play-btn" title="Слушать">▶</a>
-    </div>
-
-    <div class="track-item">
-      <div>
-        <h4>А давай</h4>
-        <p>Сингл • 2025 — импульсивный и честный рок-манифест.</p>
-      </div>
-      <a href="https://yandex.ru" target="_blank" rel="noopener" class="play-btn" title="Слушать">▶</a>
-    </div>
-
-    <div class="track-item">
-      <div>
-        <h4>Достала</h4>
-        <p>Сингл • 2025 — жёсткий гитарный напор и бескомпромиссный текст.</p>
-      </div>
-      <a href="https://yandex.ru" target="_blank" rel="noopener" class="play-btn" title="Слушать">▶</a>
-    </div>
-
-    <div class="track-item">
-      <div>
-        <h4>Я иду, смотри.</h4>
-        <p>Сингл • 2025 — атмосферный трек с характером и фирменной подачей.</p>
-      </div>
-      <a href="https://yandex.ru" target="_blank" rel="noopener" class="play-btn" title="Слушать">▶</a>
     </div>
   </div>
-</section>
-<section id="about">
-  <div class="sec-head">
-    <h2>О группе</h2>
-    <p>История, живой звук и творческое ядро коллектива</p>
-  </div>
-  <div class="about-wrap">
-    <div class="band-photo">
-      <img src="hero.jpg" alt="Олег Ягудин и Людмила Котляренко — рок-группа День Напрокат">
+  <section id="about">
+    <div class="sec-head">
+      <h2>История и люди</h2>
+      <p>Как родилась группа, откуда взялось название и кто стоит за звуком</p>
     </div>
-    <div class="band-story">
-      <p><strong>«День Напрокат»</strong> — воронежская рок-группа, рождённая из андеграундной клубной сцены, плотного гитарно-клавишного звучания и предельно честных текстов.</p>
-      <p>В песнях группы — нерв ночного города, личные истории и живой концертный драйв без искусственного глянца. Сегодня творческое ядро коллектива составляют Олег Ягудин и Людмила Котляренко, а сам проект открыт к новым музыкантам, коллаборациям и большим сценам.</p>
-      <div class="crew-grid">
-        <div class="crew-card">
-          <h4>Олег Ягудин</h4>
-          <span>Вокал, тексты, фронтмен</span>
+
+    <div class="about-grid">
+      <div class="poster-photo">
+        <img src="hero.jpg" alt="Олег Ягудин и Людмила Котляренко — рок-группа День Напрокат">
+        <div class="poster-caption">Олег Ягудин и Людмила Котляренко • Воронеж</div>
+      </div>
+
+      <div class="story-box">
+        <p><strong>«День Напрокат»</strong> — воронежская рок-группа, выросшая из живого клубного андеграунда и честного разговора со слушателем. Мы не загоняем себя в рамки одного узкого стиля: в наших песнях переплетаются мелодичный русский рок, плотный гитарный драйв, лирика ночного города и здоровая самоирония.</p>
+        <p>Название коллектива — это наша главная философия. Жизнь не даёт гарантий на завтрашний день, поэтому каждый рассвет, каждая репетиция и каждый выход на сцену проживаются здесь и сейчас, на полную катушку, без фальши и пластмассового глянца.</p>
+
+        <div class="story-highlight">
+          <strong>Сквозь испытания к музыке:</strong> первая песня группы — <em>«А давай»</em> — родилась из мелодии, которая пришла после выхода Олега из комы. Позже, в конце 2024 года, тяжёлая травма руки едва не поставила крест на игре, но упрямство и любовь к музыке оказались сильнее: группа продолжила репетиции, сцену и запись новых композиций.
         </div>
-        <div class="crew-card">
-          <h4>Людмила Котляренко</h4>
-          <span>Клавишные, гитара, вокал</span>
+
+        <p>В 2025 году в становлении концертного звука и репетициях также помогали друзья-музыканты (Валерий Ягудин, Михаил Пихтелев, Алексей Чалый), а творческим ядром и сердцем проекта остаётся наш дуэт:</p>
+
+        <div class="crew-grid">
+          <div class="crew-card">
+            <div>
+              <h3>Олег Ягудин</h3>
+              <span class="crew-role">Вокал • Тексты • Идеи • Фронтмен</span>
+              <p class="crew-desc">Автор стихов, концепции и нерва группы. Отвечает за подачу, энергетику на сцене и честные истории в каждой строчке.</p>
+            </div>
+            <a href="https://vk.ru" target="_blank" rel="noopener" class="vk-member-btn">Страница Олега в ВК →</a>
+          </div>
+
+          <div class="crew-card">
+            <div>
+              <h3>Людмила Котляренко</h3>
+              <span class="crew-role">Клавишные • Мелодии • Аранжировки</span>
+              <p class="crew-desc">Музыкальный фундамент и мелодика «Дня Напрокат». Создаёт атмосферу, клавишные и сольные партии, делающие звук узнаваемым.</p>
+            </div>
+            <a href="https://vk.ru" target="_blank" rel="noopener" class="vk-member-btn">Страница Людмилы в ВК →</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="zine">
-  <div class="sec-head">
-    <h2>Афиша и зин-газета</h2>
-    <p>Ближайшие концерты и фирменный самиздат группы</p>
-  </div>
-  <div class="zine-grid">
-    <div class="zine-card">
-      <div>
-        <span class="fr-tag">Концерты • Live</span>
-        <h3>Ближайшие выступления</h3>
-        <p>Готовим свежую программу с новым синглом «Вот и всё» и проверенными боевиками. Актуальные даты, клубы Воронежа и билеты публикуем в нашем сообществе ВК.</p>
-      </div>
-      <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-ghost">Смотреть афишу в VK</a>
+  <section id="releases">
+    <div class="sec-head">
+      <h2>Музыка и песни</h2>
+      <p>Наши треки, их настроение и закулисье создания</p>
     </div>
 
-    <div class="zine-card paper">
-      <div>
-        <span class="fr-tag">Самиздат • Эксклюзив</span>
-        <h3>Зин-газета «День Напрокат»</h3>
-        <p>Авторский печатный и цифровой самиздат-журнал группы: тексты песен, закулисье репетиций, истории создания релизов, арт и редкие кадры.</p>
-      </div>
-      <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-red">Забрать выпуск в VK</a>
+    <div class="featured-release">
+      <span class="badge-new">Свежий релиз</span>
+      <h3>«Вот и всё»</h3>
+      <p>Откровенная, мощная и эмоциональная композиция, ставящая жирную точку в старых главах. Песня о моменте, когда сказаны все главные слова, сброшен лишний груз и остаётся только честный аккорд на прощание.</p>
+      <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-red">Слушать в сообществе ВК</a>
     </div>
-  </div>
-</section>
 
-<section id="photos">
-  <div class="sec-head">
-    <h2>Живой звук и фото</h2>
-    <p>Кадры с концертов и выступлений группы «День Напрокат»</p>
-  </div>
-  <div class="gallery">
-    <div class="shot"><img src="live1.jpg" alt="Концерт группы День Напрокат — сцена"></div>
-    <div class="shot"><img src="live2.jpg" alt="Олег Ягудин на выступлении"></div>
-    <div class="shot"><img src="live3.jpg" alt="Людмила Котляренко за клавишами"></div>
-    <div class="shot"><img src="live4.jpg" alt="Группа День Напрокат и слушатели"></div>
-  </div>
-</section>
+    <div class="tracks-grid">
+      <div class="track-item">
+        <div>
+          <h4>«А давай»</h4>
+          <p>Знаковый трек, с которого всё началось. Мелодия, рождённая после выхода из комы — импульсивный рок-манифест о том, что нужно решаться жить, пока бьётся сердце.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="track-link">Открыть трек в ВК →</a>
+      </div>
 
-<section id="contacts">
-  <div class="cta-banner">
-    <h2>Концерты и сотрудничество</h2>
-    <p>По вопросам организации выступлений, участия в фестивалях, интервью и совместных проектов пишите напрямую в официальное сообщество ВКонтакте.</p>
-    <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-red">Написать в VK группы</a>
-  </div>
-</section>
+      <div class="track-item">
+        <div>
+          <h4>«Ловлю момент»</h4>
+          <p>Гимн философии «Дня Напрокат». Живой сценический нерв, драйв и напоминание не откладывать жизнь на потом.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="track-link">Открыть трек в ВК →</a>
+      </div>
 
-<footer>© 2026 Рок-группа «День Напрокат» (Воронеж). Все права защищены.</footer>
+      <div class="track-item">
+        <div>
+          <h4>«Целый год»</h4>
+          <p>Драйвовый трек о времени, которое летит незаметно, о пройденных дорогах, ошибках и выборе собственного пути.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="track-link">Открыть трек в ВК →</a>
+      </div>
+
+      <div class="track-item">
+        <div>
+          <h4>«Достала»</h4>
+          <p>Жёсткий гитарный напор, ирония и бескомпромиссный текст без сглаженных углов — для тех моментов, когда накипело.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="track-link">Открыть трек в ВК →</a>
+      </div>
+
+      <div class="track-item">
+        <div>
+          <h4>«Я иду, смотри»</h4>
+          <p>Атмосферная композиция с характером и фирменной подачей: о движении вперёд вопреки любым препятствиям и скептикам.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="track-link">Открыть трек в ВК →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="zine">
+    <div class="sec-head">
+      <h2>Афиша и зин-газета</h2>
+      <p>Ближайшие концерты и фирменный самиздат группы</p>
+    </div>
+
+    <div class="zine-grid">
+      <div class="zine-card">
+        <div>
+          <span class="zine-tag">Концерты • Live</span>
+          <h3>Ближайшие выступления</h3>
+          <p>Готовим свежую программу с новым синглом «Вот и всё» и проверенными боевиками. Актуальные даты, клубы Воронежа и афиши публикуем в нашем сообществе.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-poster">Смотреть афишу в ВК</a>
+      </div>
+
+      <div class="zine-card accent">
+        <div>
+          <span class="zine-tag">Самиздат • Эксклюзив</span>
+          <h3>Зин-газета «День Напрокат»</h3>
+          <p>Авторский печатный и цифровой самиздат-журнал группы: черновики текстов, закулисье репетиций, истории создания песен и живая хроника воронежской сцены.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-red">Забрать выпуск в ВК</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="sec-head">
+      <h2>Концерты и закулисье 2025</h2>
+      <p>Живые эмоции, сцена и кадры без постановки</p>
+    </div>
+
+    <div class="gallery">
+      <div class="shot">
+        <div class="shot-img-wrap"><img src="live1.jpg" alt="Концерт группы День Напрокат — сцена 2025"></div>
+        <div class="shot-cap">Живой звук на сцене • 2025</div>
+      </div>
+      <div class="shot">
+        <div class="shot-img-wrap"><img src="live2.jpg" alt="Олег Ягудин на выступлении"></div>
+        <div class="shot-cap">Олег Ягудин у микрофона</div>
+      </div>
+      <div class="shot">
+        <div class="shot-img-wrap"><img src="live3.jpg" alt="Людмила Котляренко за клавишными"></div>
+        <div class="shot-cap">Людмила Котляренко за клавишными</div>
+      </div>
+      <div class="shot">
+        <div class="shot-img-wrap"><img src="live4.jpg" alt="Группа День Напрокат и слушатели"></div>
+        <div class="shot-cap">Атмосфера зала и закулисье</div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="footer-inner">
+      <div class="footer-title oswald">ДЕНЬ НАПРОКАТ</div>
+      <p style="color: #a39e93; font-size: 0.92rem;">По вопросам концертов, фестивалей, интервью и сотрудничества пишите напрямую в группу или участникам:</p>
+      <div class="footer-links">
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-red">Группа ВК</a>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-poster">Олег Ягудин (ВК)</a>
+        <a href="https://vk.ru" target="_blank" rel="noopener" class="btn btn-poster">Людмила Котляренко (ВК)</a>
+      </div>
+      <div class="copy">© 2025–2026 Рок-группа «День Напрокат» (Воронеж). Все права защищены.</div>
+    </div>
+  </footer>
 
 </body>
 </html>
